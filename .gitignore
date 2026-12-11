@@ -1,4 +1,4 @@
-﻿node_modules/
+node_modules/
 dist/
 data/
 storage/
@@ -7,3 +7,28 @@ backups/
 *.db
 bootstrap-report.txt
 package.backup-*.json
+
+# Environment & Secrets (AIOX)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Dependencies (AIOX)
+node_modules
+
+# Build & Logs (AIOX)
+build/
+logs/
+
+# IDE & OS (AIOX)
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# AIOX Local (AIOX)
+.aiox-core/local/
+.claude/settings.local.json
+.aiox/install-log.txt
