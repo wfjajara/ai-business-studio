@@ -1,0 +1,9 @@
+﻿node_modules/
+dist/
+data/
+storage/
+*.log
+backups/
+*.db
+bootstrap-report.txt
+package.backup-*.json
