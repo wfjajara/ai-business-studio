@@ -1,14 +1,15 @@
 
-# NOTA (2026-12-12): o UUID abaixo e do DB local do autor original.
-# Em clone fresco este script falha por construcao (checks 3-6).
-# Nao e gate reproduzivel ate provisionar por nome - ver
-# docs/operations/backlog.md (Fase 1). Exige API rodando em 127.0.0.1:3001.
+# NOTA (2026-12-12, Fase 1): provisiona o workspace por NOME (find-or-create),
+# reproduzivel em clone fresco. Continua smoke MANUAL: exige API rodando em
+# 127.0.0.1:3001 e cria/reutiliza 1 registro no DB dev. O gate automatizado
+# real e `npm test` (tests/workspaces.test.js) - ver verification.md.
 $ErrorActionPreference = "Stop"
 
 Set-Location (Split-Path -Parent $PSScriptRoot)
 
 $results = @()
-$workspaceId = "5bece2da-de5d-4d7f-8b99-27c4478559f7"
+$testName = "AIO Validate Workspace v02 - Automatizado"
+$workspaceId = $null
 
 function Add-Result {
     param(
@@ -57,6 +58,46 @@ catch {
     Add-Result "Listagem" $false $_.Exception.Message
 }
 
+# 2b. Provisionar workspace de teste por nome (find-or-create)
+try {
+    $currentList = Invoke-RestMethod `
+        -Uri "http://127.0.0.1:3001/api/workspaces" `
+        -TimeoutSec 5
+
+    $existing = @(
+        $currentList.workspaces | Where-Object { $_.name -eq $testName }
+    )
+
+    if ($existing.Count -gt 0) {
+        $workspaceId = $existing[0].id
+        $provisionAction = "Reutilizado"
+    }
+    else {
+        $provisionBody = @{
+            name = $testName
+            description = "Registro tecnico reservado para validacao v0.2."
+            type = "project"
+        } | ConvertTo-Json
+
+        $provisioned = Invoke-RestMethod `
+            -Uri "http://127.0.0.1:3001/api/workspaces" `
+            -Method Post `
+            -ContentType "application/json" `
+            -Body $provisionBody `
+            -TimeoutSec 5
+
+        $workspaceId = $provisioned.workspace.id
+        $provisionAction = "Criado"
+    }
+
+    Add-Result "Provisionamento por nome" `
+        (-not [string]::IsNullOrWhiteSpace([string]$workspaceId)) `
+        "$provisionAction - ID: $workspaceId"
+}
+catch {
+    Add-Result "Provisionamento por nome" $false $_.Exception.Message
+}
+
 # 3. Consultar Workspace individual
 try {
     $detail = Invoke-RestMethod `
@@ -99,10 +140,14 @@ else {
     Add-Result "Persistencia" $false "Registro indisponivel"
 }
 
-# 6. Conferir presenca na listagem
-if ($list) {
+# 6. Conferir presenca na listagem (rele apos o provisionamento do item 2b)
+try {
+    $freshList = Invoke-RestMethod `
+        -Uri "http://127.0.0.1:3001/api/workspaces" `
+        -TimeoutSec 5
+
     $found = @(
-        $list.workspaces | Where-Object {
+        $freshList.workspaces | Where-Object {
             $_.id -eq $workspaceId
         }
     ).Count -eq 1
@@ -110,8 +155,8 @@ if ($list) {
     Add-Result "Consistencia da listagem" $found `
         "Workspace presente na listagem"
 }
-else {
-    Add-Result "Consistencia da listagem" $false "Listagem indisponivel"
+catch {
+    Add-Result "Consistencia da listagem" $false $_.Exception.Message
 }
 
 # 7. Compilacao

@@ -1,13 +1,14 @@
 # Verification - ai-business-studio
 
-> ATENCAO: o gate automatizado atual **nao prova comportamento do produto**.
-> Este documento separa o que cada comando realmente cobre.
+> Desde a Fase 1 (2026-12-12) o gate automatizado prova comportamento da
+> API. Este documento separa o que cada comando realmente cobre.
 
 ## Gates automatizados (o que rodam de verdade)
 
 ```bash
-npm test          # vitest run — HOJE: 1 teste placeholder expect(true)
-                  # (tests/bootstrap.test.js). Cobre ZERO linhas de produto.
+npm test          # vitest run - 9 testes reais (tests/workspaces.test.js):
+                  # health, POST 201/400, GET list/:id/404, PUT 200/400/404
+                  # via app.inject + DB temporario (seam createDb/createApp)
 npm run build     # tsc --noEmit (so src/client + vite.config) && vite build
 npm run typecheck # alias tsc --noEmit (adicionado nesta revisao)
 npm run verify    # npm test && npm run build (adicionado nesta revisao)
@@ -24,10 +25,10 @@ nada (sem `start`/`preview`/static no Fastify).
 | Script | Exige | Efeito colateral |
 |---|---|---|
 | `scripts/quality-gate-v01.ps1` | API rodando em `127.0.0.1:3001` | **Cria** workspace no DB dev a cada execucao (sem limpeza — API nao tem DELETE) |
-| `scripts/validate-workspace-v02.ps1` | API + workspace com UUID do autor pre-semeado | Em clone fresco falha por construcao (checks 3-6) |
+| `scripts/validate-workspace-v02.ps1` | API rodando; provisiona por nome (find-or-create, desde a Fase 1) | Cria/reutiliza 1 workspace no DB dev |
 
-Ambos com banner de quarentena/nota apos a revisao de 2026-12-12. Provisionar
-por nome e Fase 1 (backlog).
+Ambos com banner de quarentena/nota apos a revisao de 2026-12-12. Continuam
+smoke manuais — o gate automatizado e `npm test`.
 
 ## Evidencia medida em 2026-12-12 (clone fresco, Node v26.13.1)
 
@@ -45,6 +46,20 @@ A linha de smoke ficou no DB local gitignored
 (`data/ai-business-studio.db`) — estado local, nao versionado.
 Versoes de Node fora 22.12+/24/26+ **nao** foram testadas (20 LTS puro
 quebra `node:sqlite` — declarado no README).
+
+## Evidencia Fase 1 (2026-12-12, apos seam createDb/createApp)
+
+```text
+npm test      -> 9 passed (9)  # tests/workspaces.test.js (inject + DB tmp)
+npm run verify-> exit 0 (test + build)
+quality-gate-v01.ps1        -> PASS 9 / FAIL 0 (API real via wrapper main)
+validate-workspace-v02.ps1  -> PASS 8 / FAIL 0 (provisionamento por nome;
+                                check de listagem relido apos provisionar)
+processo encerrado; porta 3001 livre
+```
+
+Mesmas assercoes de caracterizacao antes/depois do seam: rotas, status,
+mensagens de erro, trim, defaults e preservacao de id/status inalterados.
 
 ## CI remota
 

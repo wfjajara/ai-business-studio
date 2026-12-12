@@ -17,7 +17,7 @@ npm install
 npm run dev        # API (porta 3001) + web Vite em paralelo
 npm run dev:api    # só a API
 npm run dev:web    # só a web
-npm test           # vitest (1 teste placeholder hoje — ver docs/operations/verification.md)
+npm test           # vitest (9 testes reais da API - ver docs/operations/verification.md)
 npm run build      # tsc --noEmit + vite build (gera dist/; nada serve o dist — so dev roda o produto)
 npm run verify     # npm test + npm run build
 ```

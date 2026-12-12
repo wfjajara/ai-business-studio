@@ -7,13 +7,17 @@ const serverDirectory = path.dirname(fileURLToPath(import.meta.url));
 const projectDirectory = path.resolve(serverDirectory, "../..");
 const dataDirectory = path.join(projectDirectory, "data");
 
-mkdirSync(dataDirectory, { recursive: true });
+export const defaultDatabasePath = path.join(
+  dataDirectory,
+  "ai-business-studio.db"
+);
 
-const databasePath = path.join(dataDirectory, "ai-business-studio.db");
+export function createDb(databasePath = defaultDatabasePath) {
+  mkdirSync(path.dirname(databasePath), { recursive: true });
 
-export const db = new DatabaseSync(databasePath);
+  const db = new DatabaseSync(databasePath);
 
-db.exec(`
+  db.exec(`
   PRAGMA foreign_keys = ON;
 
   CREATE TABLE IF NOT EXISTS workspaces (
@@ -27,4 +31,9 @@ db.exec(`
   );
 `);
 
-console.log("Banco de dados local inicializado:", databasePath);
+  return db;
+}
+
+export const db = createDb();
+
+console.log("Banco de dados local inicializado:", defaultDatabasePath);

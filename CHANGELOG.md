@@ -20,6 +20,18 @@ repository creation record).
   ranges (vitest: `^22.12.0 || ^24.0.0 || >=26.0.0`).
 - Preservation tag `preservation/ai-business-studio-2026-12-12` pushed
   before the wave.
+- Fase 1 (architecture Option 1, CEO-authorized 2026-12-12): testable seam
+  (`createDb(path)` in `src/server/database.js`, `createApp(db)` in
+  `src/server/index.js` with listen only in the main wrapper — same
+  routes/port/behavior) and 9 real integration tests
+  (`tests/workspaces.test.js`, `app.inject` + temp DB) replacing the
+  placeholder tautology; `validate-workspace-v02.ps1` now provisions by
+  name (find-or-create) instead of the author's hardcoded UUID.
+
+### Removed (Fase 1)
+
+- Placeholder test `tests/bootstrap.test.js` (`expect(true)`) — superseded
+  by `tests/workspaces.test.js`; dead `src/shared` include in `tsconfig.json`.
 
 ### Changed
 
@@ -52,8 +64,8 @@ repository creation record).
 
 ### Known limitations (tracked in docs/operations/backlog.md)
 
-- `npm test` is still a placeholder tautology — real characterization tests
-  are Fase 1 (server seam refactor first). Do not read green as proof.
+- `npm test` covers only the server API (9 tests); the React client has no
+  component tests yet (tracked for a product cycle, not structure work).
 - `npm run build` output (`dist/`) is served by nothing; only `npm run dev`
   executes the product today.
 - No formal PRD; promotion/archive/consolidation is a CEO decision (D1).

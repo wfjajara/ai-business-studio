@@ -3,7 +3,7 @@
 - Branches curtas a partir de `main` (`feat/<slug>` ou `fix/<slug>`); PRs pequenos e com prazo.
 - Nunca commite segredos, tokens ou arquivos `.env`.
 - Pre-requisito de runtime: Node conforme `.nvmrc` (24) e `engines` do `package.json` (lockfile: vite `^20.19 || >=22.12`, vitest `^22.12 || ^24 || >=26`, `node:sqlite` exige `>=22.5`).
-- Gate local: `npm run verify` (= `npm test && npm run build`). ATENCAO: hoje `npm test` e um placeholder (ver `docs/operations/verification.md`) — verde nao prova comportamento; rode o smoke manual da API ao tocar `src/server/`.
+- Gate local: `npm run verify` (= `npm test && npm run build`). Desde a Fase 1 (2026-12-12) `npm test` roda 9 testes reais da API (`tests/workspaces.test.js`, ver `docs/operations/verification.md`); ao tocar `src/server/`, rode tambem o smoke manual da API.
 - `npm run build` so prova compilacao: o `dist/` nao e servido por nada; quem executa o produto e `npm run dev`.
 - Scripts PowerShell em `scripts/` sao smoke MANUAL (exigem API rodando; `quality-gate-v01.ps1` cria workspace no DB dev). Nao sao gate de CI.
 - **Nunca execute** `aio-studio-bootstrap.ps1` como esta (quarentena no cabecalho do arquivo; raiz hardcoded, sobrescreve o manifesto, templates v0).

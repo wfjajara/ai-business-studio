@@ -36,18 +36,21 @@ decisoes de produto/financeiras ficam explicitas e nao foram tomadas aqui).
       anotado como vendor (o app usa zero env vars); `core-config.yaml`
       Windows (docker/coderabbit off).
 
-## CRITICA - evidencia de verificacao (Fase 1, ciclo proprio)
+## CRITICA - evidencia de verificacao (Fase 1 CONCLUIDA 2026-12-12, autorizacao CEO)
 
-- [ ] **CRITICA epistemica: `npm test` e tautologia** (`expect(true)`,
-      `tests/bootstrap.test.js`). Verde nao prova produto. Fase 1:
-      (1) seam minimo — `database.js` exporta `createDb(path)`,
-      `server/index.js` exporta `createApp(db)` com `listen` magro
-      (mesmo comportamento/porta); (2) portar os casos do quality-gate
-      p/ vitest de integracao com DB temporario/`app.inject` (health,
-      POST 201, GET list/:id, PUT, 400 nome vazio POST+PUT, 404 id
-      inexistente); (3) aposentar ou provisionar-por-nome o
-      `validate-workspace-v02.ps1`. Gate por commit: mesmas assercoes
-      antes/depois do refactor.
+- [x] **CRITICA epistemica resolvida**: seam minimo aplicado sem mudar
+      comportamento — `database.js` exporta `createDb(path)` (+ default
+      intacto), `server/index.js` exporta `createApp(db)` com `listen`
+      apenas no wrapper main (mesma porta/host); testes reais em
+      `tests/workspaces.test.js` (9 casos via `app.inject` + DB temporario:
+      health, POST 201 com trim, 400 nome vazio POST+PUT, GET list/:id,
+      404, PUT preservando id/status); tautologia removida. Evidencia:
+      `npm test` 9 passed; `quality-gate-v01.ps1` 9/9 PASS e
+      `validate-workspace-v02.ps1` 8/8 PASS contra a API real (wrapper main).
+- [x] `validate-workspace-v02.ps1` agora provisiona por nome
+      (find-or-create) — UUID do autor removido; check de listagem relido
+      apos provisionar (bug exposto e corrigido na Fase 1).
+- [x] `tsconfig.json` sem o include morto `src/shared`.
 
 ## ALTA - Fase 1/2 (nao executar sem ciclo/decisao propria)
 
