@@ -1,4 +1,8 @@
 
+# NOTA (2026-12-12): smoke MANUAL black-box. Exige API rodando em
+# 127.0.0.1:3001 e CRIA um workspace no DB dev a cada execucao (sem limpeza:
+# a API nao tem DELETE). Nao e gate de CI. Ver
+# docs/operations/verification.md.
 $ErrorActionPreference = "Stop"
 
 Set-Location (Split-Path -Parent $PSScriptRoot)

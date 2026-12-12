@@ -1,4 +1,4 @@
-﻿
+
 import Fastify from "fastify";
 import { randomUUID } from "node:crypto";
 import { db } from "./database.js";

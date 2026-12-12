@@ -1,4 +1,13 @@
 
+# =====================================================================
+# QUARENTENA (2026-12-12): ARTEFATO HISTORICO - NAO EXECUTAR como esta.
+# - $Root hardcoded para caminho antigo (C:\Users\WFJA\ai-business-studio),
+#   diferente deste repo (orca\projects\ai-business-studio);
+# - sobrescreve package.json (descarta deps atuais; backup local gitignored);
+# - npm install sem pin (ignora package-lock);
+# - templates embutidos sao v0 (health-only) e REGRIDEM o produto atual.
+# Ver docs/operations/backlog.md. Reescrita = decisao propria (D6).
+# =====================================================================
 $ErrorActionPreference = "Stop"
 
 $Root = "C:\Users\WFJA\ai-business-studio"

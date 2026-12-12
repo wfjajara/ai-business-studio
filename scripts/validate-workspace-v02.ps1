@@ -1,4 +1,8 @@
 
+# NOTA (2026-12-12): o UUID abaixo e do DB local do autor original.
+# Em clone fresco este script falha por construcao (checks 3-6).
+# Nao e gate reproduzivel ate provisionar por nome - ver
+# docs/operations/backlog.md (Fase 1). Exige API rodando em 127.0.0.1:3001.
 $ErrorActionPreference = "Stop"
 
 Set-Location (Split-Path -Parent $PSScriptRoot)
