@@ -87,9 +87,11 @@ decisoes de produto/financeiras ficam explicitas e nao foram tomadas aqui).
 - [ ] Validacao server fina: sem schema/enum/tamanho (`type` aceita
       qualquer string), sem DELETE/paginacao/error-handler global.
       Positivo a preservar: 100% prepared statements.
-- [ ] `tsconfig` inclui `src/shared` inexistente e exclui o server JS
-      (`checkJs` ausente trata o client): higiene de config na Fase 1.
-      Sem lint hoje (decisao separada).
+- [x] ~~`tsconfig` inclui `src/shared` inexistente e exclui o server JS~~
+      **Superseded em 2026-12-13:** o `tsconfig.json` atual inclui apenas
+      `src/client` e `vite.config.ts` (sem `src/shared`, que nao existe no
+      repo); o server JS fica fora do typecheck de proposito (cliente TS).
+      Resta apenas a decisao separada sobre lint (sem lint hoje).
 
 ## Decisoes do CEO (nao executar unilateralmente)
 
@@ -106,6 +108,9 @@ decisoes de produto/financeiras ficam explicitas e nao foram tomadas aqui).
 - **D8 Footprint vendor**: 1.470/1.488 arquivos sao runtime/espelhos AIOX
   (`.claude/skills` duplica `.agents/skills` x87). Manter (scaffold
   project-development) vs reduzir = decisao de forma do repo.
+- **D9 Clone canonico (S1, registrado 2026-12-13)**: ha clone duplicado
+  local do studio registrado na revisao; decidir qual e o canonico antes
+  de remover qualquer um. Ate a decisao, nenhum clone e deletado.
 
 ## Nunca na rotina de manutencao
 

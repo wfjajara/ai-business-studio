@@ -10,6 +10,8 @@
 - [AIOX runtime policy](operations/aiox-runtime.md)
 
 ## Arquitetura e produto
+- [Architecture](architecture/ARCHITECTURE.md) — componentes atuais (client/API/DB),
+  fluxo local loopback e gates; sem capacidades alem do que o repo ja tem.
 - [Relatorio formal 2026-12-12 (inventario/auditoria/revisao)](reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md)
   — opcoes (1 manter endurecendo / 2 congelar / 3 consolidar), decisao
   adotada (Opcao 1 delimitada) e plano em fases 0–2. A Fase 1 (seam do

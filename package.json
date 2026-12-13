@@ -12,7 +12,7 @@
         "build": "tsc --noEmit && vite build",
         "test": "vitest run",
         "typecheck": "tsc --noEmit",
-        "verify": "npm test && npm run build"
+        "verify": "node scripts/verify-structure.mjs && npm test && npm run build"
     },
     "dependencies": {
         "fastify": "^5.12.8",

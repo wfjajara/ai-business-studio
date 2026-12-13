@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { db } from "./database.js";
+import { createDb, defaultDatabasePath } from "./database.js";
 
 export function createApp(database, options = {}) {
   const app = Fastify({ logger: options.logger ?? true });
@@ -137,6 +137,8 @@ const isMainModule =
   import.meta.url === pathToFileURL(process.argv[1]).href;
 
 if (isMainModule) {
+  const db = createDb();
+  console.log("Banco de dados local inicializado:", defaultDatabasePath);
   const app = createApp(db);
 
   try {

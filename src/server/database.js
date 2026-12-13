@@ -33,7 +33,3 @@ export function createDb(databasePath = defaultDatabasePath) {
 
   return db;
 }
-
-export const db = createDb();
-
-console.log("Banco de dados local inicializado:", defaultDatabasePath);
