@@ -24,7 +24,7 @@ npm run verify     # npm test + npm run build
 
 > **Pre-requisito de runtime:** Node conforme `.nvmrc`/`engines` (vite `^20.19 || >=22.12`; vitest `^22.12 || ^24 || >=26`; `node:sqlite` exige `>=22.5`). Node 20 LTS puro NAO roda `dev:api`/testes. Nesta revisao validado em Node 26.13.1.
 
-## Estado conhecido (verificado em 2026-12-12)
+## Limites conhecidos (verificado em 2026-12-12)
 
 - Sem `docs/prd/` e sem PRD formal de produto; sem deploy ou publicação npm.
 - Branch `main` é descendente de `master` (2 commits à frente: sync de skills + este registro de disposição) e é a branch canônica registrada; a branch remota `master` foi removida na revisão de 2026-12-12 (SHA `3c2a40122a699cf8b98c1e282d2c54afbdd31155` preservado no historico e alcancavel pela tag de preservacao).
