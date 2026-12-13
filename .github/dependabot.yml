@@ -1,36 +1,29 @@
+# Dependabot: diretorios vendor .aiox-core/ fora de escopo desta config
+# (copia congelada AIOX 5.4.1; atualizacao somente via sync do framework).
+# Triagem Dependabot 2026-12-13 (autorizacao CEO).
 version: 2
 updates:
-  # App root (lockfile proprio; audit raiz = 0 na revisao de 2026-12-12)
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 3
-    groups:
-      minor-and-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-      major:
-        patterns: ["*"]
-        update-types: ["major"]
-  # Snapshot do framework vendorizado (ver docs/operations/aiox-runtime.md).
-  - package-ecosystem: "npm"
-    directory: "/.aiox-core"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 3
-  # Ferramenta de diagnostico local com lockfile proprio (escopo vendor).
-  - package-ecosystem: "npm"
-    directory: "/.aiox-core/scripts/diagnostics/health-dashboard"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 5
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-    open-pull-requests-limit: 3
+- package-ecosystem: npm
+  directory: /
+  schedule:
+    interval: weekly
+    day: monday
+  open-pull-requests-limit: 3
+  groups:
+    minor-and-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+    major:
+      patterns:
+      - '*'
+      update-types:
+      - major
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+    day: monday
+  open-pull-requests-limit: 3
