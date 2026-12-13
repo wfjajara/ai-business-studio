@@ -67,10 +67,17 @@ decisoes de produto/financeiras ficam explicitas e nao foram tomadas aqui).
       publico), secret scanning/vuln alerts/dependabot alerts/code
       scanning desabilitados, commits nao assinados. Decisao CEO de
       plano/signing (D2).
-- [ ] **Deps vendor**: health-dashboard 14 (1 critical so em dev; restante
-      via PRs apos `dependabot.yml`) e `.aiox-core` 3 (prod) — triagem com
-      o sync do AIOX, nunca edicao manual de lock sem teste. Raiz do app:
-      audit 0/160 limpo (medido).
+- [x] **Deps vendor - triagem Dependabot executada 2026-12-13** (autorizacao
+      CEO, teste por branch no diretorio afetado): mergeados #1 checkout 7,
+      #2 setup-node 7, #5 tar 8.1.6 (smoke create/list OK), #4 globals 17
+      (lint OK), #9 @eslint/js 10.0.1 (lint OK), #6 react-router-dom 7.18.7
+      (ci+build OK, APIs usadas compativeis). Fechados com evidencia: #10
+      plugin-react 6 (ERESOLVE: exige vite ^8), #7 react-dom 19 (ERESOLVE:
+      exige react ^19 pareado), #8 execa 10 e #3 inquirer 15 (quebram padrao
+      CJS vendor - namespace sem funcao/prompt; aguarda sync AIOX).
+      Pos-merge medido: raiz 0, health-dashboard 11 (1 critical dev restante
+      na cadeia vite 7 - depende do bump pareado rejeitado no #10),
+      `.aiox-core` 2 moderate. Nenhum PR aberto restante.
 
 ## MEDIA - produto (ciclo de produto, nao estruturar por cima)
 
