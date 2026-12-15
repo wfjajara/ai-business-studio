@@ -127,3 +127,15 @@ decisoes de produto/financeiras ficam explicitas e nao foram tomadas aqui).
 - [x] **Secret scanning + push protection + Dependabot security updates habilitados** no GitHub (security_and_analysis = enabled nos tres) e Dependabot alerts ativados - ver padrao em aio-setup-playbook/aiox/repo-structure-standard.md (secao seguranca de repositorio).
 - [x] **PRs draft obsoletos de 2026-11-27 fechados como superseded** quando aplicavel (conteudo ja incorporado em main); nenhum merge forcado.
 - [x] **Correcoes seguras desta onda** aplicadas e verificadas localmente (verify ALL OK onde existe).
+
+## Registro 2026-12-15 (repo-maintainer - ciclo diario)
+
+- [x] **Link morto pos-remocao de seguranca corrigido em branch/PR**:
+      `docs/README.md` linkava `reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md`
+      removido em `261f3c3` (2026-12-13). Criada excecao declarada
+      `docs/reports/README.md` (conteudo nao restaurado), referencia anotada
+      preservando a alegacao historica, `scripts/verify-structure.mjs`
+      endurecido (exige `docs/reports/README.md` + links relativos de
+      `docs/README.md` resolvem). Baseline `npm run verify` ALL OK era cega
+      a classe; pos-correcao ALL OK + plantas negativas FAIL (ver PR).
+      Merge aguarda CEO. Molde: `aio.io` PR #29.

@@ -12,7 +12,10 @@
 ## Arquitetura e produto
 - [Architecture](architecture/ARCHITECTURE.md) — componentes atuais (client/API/DB),
   fluxo local loopback e gates; sem capacidades alem do que o repo ja tem.
-- [Relatorio formal 2026-12-12 (inventario/auditoria/revisao)](reports/REVIEW-2026-12-12-INVENTORY-AUDIT.md)
+- Relatorio formal 2026-12-12 (inventario/auditoria/revisao) — **removido
+  da arvore por seguranca** em `261f3c3` (2026-12-13); conteudo nao
+  restaurado (historico git, consulta interna). Ver excecao declarada em
+  [Reports (excecao declarada)](reports/README.md).
   — opcoes (1 manter endurecendo / 2 congelar / 3 consolidar), decisao
   adotada (Opcao 1 delimitada) e plano em fases 0–2. A Fase 1 (seam do
   server + testes reais) e a Fase 2 (portao de decisao/PRD) estao no backlog.
