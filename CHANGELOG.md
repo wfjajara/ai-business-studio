@@ -60,6 +60,11 @@ repository creation record).
   vars).
 - `.gitignore`: `.env.*` generic (+`!.env.example`), credential files,
   `.vite/`, `coverage/`, `*.tsbuildinfo`; duplicate `node_modules` removed.
+- `docs/README.md` dead link to the 2026-12-12 inventory/audit report
+  removed from the tree for security (`261f3c3`): declared exception in
+  `docs/reports/README.md` (content not restored), reference annotated,
+  structural verify hardened with a relative dead-link guard
+  (repo-maintainer 2026-12-15; same pattern as `aio.io` PR #29).
 - `core-config.yaml` Windows settings (docker_mcp/coderabbit off).
 
 ### Known limitations (tracked in docs/operations/backlog.md)

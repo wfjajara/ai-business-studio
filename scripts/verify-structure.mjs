@@ -39,6 +39,7 @@ const required = [
   "docs/operations/verification.md",
   "docs/operations/env-baseline.md",
   "docs/operations/aiox-runtime.md",
+  "docs/reports/README.md",
 ];
 for (const rel of required) {
   ok(`exists ${rel}`, fs.existsSync(path.join(root, rel)));
@@ -61,6 +62,25 @@ ok(
   verify.startsWith("node scripts/verify-structure.mjs") && verify.includes("npm test") && verify.includes("npm run build"),
   verify,
 );
+
+// 4) relative links in docs/README.md must resolve (dead-link guard: the
+//    index must never link a file removed from the public tree)
+const docsIndexPath = path.join(root, "docs/README.md");
+if (fs.existsSync(docsIndexPath)) {
+  const docsIndex = fs.readFileSync(docsIndexPath, "utf8");
+  const linkRe = /\]\(([^)\s]+)\)/g;
+  let m;
+  while ((m = linkRe.exec(docsIndex)) !== null) {
+    const target = m[1];
+    if (/^(https?:|mailto:|#)/i.test(target)) continue;
+    const rel = target.split("#")[0];
+    if (!rel) continue;
+    ok(
+      `docs/README.md link resolves: ${target}`,
+      fs.existsSync(path.join(root, "docs", rel))
+    );
+  }
+}
 
 if (failed) {
   console.log(`\nFAIL: ${failed} check(s) failed`);
